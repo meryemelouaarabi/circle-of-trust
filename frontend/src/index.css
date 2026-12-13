@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image: radial-gradient(ellipse at 50% -10%, rgba(102,85,232,.25), transparent 55%);
+  background-attachment: fixed;
+}
+@layer components {
+  .btn { @apply rounded-xl px-5 py-3 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-glow disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-primary text-white hover:shadow-glow hover:bg-[#7566ef]; }
+  .btn-ghost { @apply btn bg-bg2 text-ink border border-white/10 hover:border-glow/60; }
+  .input { @apply w-full rounded-xl bg-bg2 border border-white/10 px-4 py-3 outline-none focus:border-glow placeholder:text-mute/60; }
+  .panel { @apply rounded-2xl bg-bg2/80 border border-white/10 p-4; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
